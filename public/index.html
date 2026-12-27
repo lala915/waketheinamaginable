@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wake the Ink</title>
+<meta name="claude:search" content="An augmented reality horror filter for any gothic drawing. Point a phone camera at a hand-drawn face, skull, castle or bat, scan it once, and it wakes up on the paper with its own movement, voice and temper: it watches, whispers, answers back and strikes when the phone gets too close. Clips can be recorded. Works on screen without a camera.">
+<meta name="description" content="Point your phone at a gothic drawing. It wakes up.">
+<meta property="og:title" content="Wake the Ink"><meta property="og:description" content="Point your phone at a gothic drawing. It wakes up.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="view" aria-label="Camera view"></canvas>
+
+<main id="start">
+  <div class="eyes" aria-hidden="true"></div>
+  <div class="words">
+    <h1>Wake the Ink</h1>
+    <p id="intro">Point your phone at a gothic drawing. Every drawing wakes up as someone different.</p>
+    <button id="go" class="go" disabled>Loading…</button>
+    <button id="preview" class="link" hidden>No drawing nearby? Meet this one</button>
+    <p id="fine" class="small">Dark horror with sudden scares.</p>
+    <button id="private" class="link small" hidden aria-pressed="false">Keep the photo on my phone instead</button>
+  </div>
+</main>
+
+<section id="aim" hidden aria-label="Frame the drawing">
+  <p class="hint">Fit the whole drawing inside the frame, straight on.</p>
+  <div id="frame"></div>
+  <div class="row"><button id="turn" class="side">Turn frame</button><button id="wake" class="go">Wake it</button><button id="leave" class="side">Exit</button></div>
+</section>
+
+<section id="reading" hidden aria-live="polite">
+  <canvas id="still"></canvas><p id="stage-text">It is noticing you…</p><div class="meter"><i id="meter"></i></div><button id="stop" class="link">Cancel</button>
+</section>
+
+<section id="edit" hidden aria-label="Mark the features">
+  <p id="ask" role="status"></p>
+  <div id="hold"><div id="stage"><canvas id="pic"></canvas><svg id="marks" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+  <div class="row"><button id="cancel" class="side">Cancel</button><button id="redo" class="side" hidden>Start over</button><button id="noface" class="side">It has no face</button><button id="skip" class="side" hidden>Skip</button><button id="ok" class="go" hidden>Wake it</button></div>
+</section>
+
+<p id="hint" class="hint" hidden role="status">Point your camera at the drawing.</p>
+<p id="caption" class="caption" aria-live="polite"></p>
+<form id="whisper" hidden autocomplete="off"><input id="said" type="text" maxlength="200" placeholder="Say something to it" aria-label="Say something to it" enterkeyhint="send"><button type="submit">Say</button></form>
+<p id="toast" class="toast" role="status"></p>
+
+<nav id="bar" hidden aria-label="Controls">
+  <button id="mic" aria-pressed="false" aria-label="Talk to it"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+  <button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M4 4l16 16"/></svg></button>
+  <button id="rec" aria-pressed="false" aria-label="Record a clip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="dot-in" cx="12" cy="12" r="5"/></svg></button>
+  <button id="fix" aria-label="Adjust its features"><svg viewBox="0 0 24 24"><path d="M3 12s3.500-5.500 9-5.500S21 12 21 12s-3.500 5.500-9 5.500S3 12 3 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button>
+  <button id="again" aria-label="Scan another drawing"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M8 12h8M12 8v8"/></svg></button>
+  <button id="exit" aria-label="Exit"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
